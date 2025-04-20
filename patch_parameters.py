@@ -447,12 +447,12 @@ class PatchParameters:
             "DEFAULT": "42",
         },
         "ASSIGN_MODE": {
-            "NAME": "Assign Mode",
+            "NAME": "Sound Triggering Mode",
             "LOCATION": "[POLY]",
             "TYPE": "DICT",
             "VALUES": {"0": "Mono", "1": "Unison", "2": "Poly", "3": "Chord"},
             "DEFAULT": "2",
-        },  # ???
+        },
         "CHORD_VOICE2_SW": {
             "NAME": "Chord Voice 2 Switch",
             "LOCATION": "[POLY] {Chd} {v2.SW}",
@@ -777,7 +777,7 @@ class PatchParameters:
             "LOCATION": "[DRAW] {MULt}, ⬆︎OSC (╚╔╝╗)",
             "TYPE": "MULT",
             "RANGE": (0, 255),
-            "DEFAULT": 1, # 1
+            "DEFAULT": 7, # 1
         },  # (N+1)/8
         # Oscillator Draw Pads SPLIT_TC: Binary representation split in 2 halves,
         # then "Two's Complement" each into an integer (with _higher_ index first)

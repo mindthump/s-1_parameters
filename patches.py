@@ -9,6 +9,7 @@ import argparse
 import logging
 from pathlib import Path
 import pandas as pd
+import json
 from patch_parameters import PatchParameters as pp
 
 
@@ -17,7 +18,7 @@ class App:
         self.args = app_args
         self.patch_dir = self.args.file_dir
         self.patch_files: list[Path] = []
-        import pandas as pd
+        self.patch_names: dict = {}
         self.values_df = pd.DataFrame()  # Raw values
         self.display_df = pd.DataFrame()  # Readable values
         self.param_attributes = (
@@ -48,6 +49,14 @@ class App:
                 for patch_file in Path(self.patch_dir).iterdir()
                 if patch_file.is_file() and not patch_file.name.startswith(".")
             ]
+        try:
+            with open(Path(self.patch_dir, '..', "patch_names.json")) as f:
+                patch_name_data = f.read()
+                self.patch_names = json.loads(patch_name_data)
+        except FileNotFoundError:
+            # No name file, the default is already an empty dict
+            pass
+
 
     def run(self):
         logging.info(f"Running {self.args.app_name}.")
@@ -60,11 +69,14 @@ class App:
             return pp.get_display_value(param, value)
 
         # DF: rows = params, cols = files
+        # for patch_file in self.patch_files:
+        #     patch = patch_file.stem[6:] + "\r" + self.patch_names.get(patch_file.stem[6:], "")
+        #     patch: pp.get_parameter_values_from_file(patch_file)
         self.values_df = pd.DataFrame(
-            {
-                patch_file.stem: pp.get_parameter_values_from_file(patch_file)
-                for patch_file in self.patch_files
-            }
+        {
+            patch_file.stem[6:] + "\r" + self.patch_names.get(patch_file.stem[6:], ""): pp.get_parameter_values_from_file(patch_file)
+            for patch_file in self.patch_files
+        }
         )
         # display_value = pp.get_display_value(prop, val)
         self.param_attributes = pd.DataFrame(pp.param_definitions).transpose()
@@ -78,10 +90,10 @@ class App:
             self.display_df = pd.DataFrame(display_rows)
 
         # Human-readable defaults for CSV
-        display_defaults = {}
+        display_defaults_collection = {}
         for param, default in self.param_attributes["DEFAULT"].items():
-            display_defaults[param] = pp.get_display_value(param, default)
-        display_defaults = pd.Series(display_defaults, name="DEFAULT")
+            display_defaults_collection[param] = pp.get_display_value(param, default)
+        display_defaults = pd.Series(display_defaults_collection, name="DEFAULT")
 
         # Add in the parameter attributes
         # self.display_df = self.display_df.T
@@ -156,7 +168,8 @@ def parse_app_args(raw_args):
         "-d",
         help="Evaluate only specified files",
         action="store",
-        default="/Users/ed/Music/S-1 Patches - All Factory + UPV 1+2"
+        default="/Users/ed/Music/Roland S-1/S-1 Factory BACKUP"
+        # default = "/Users/ed/Music/S-1 Patches - All Factory + UPV 1+2"
     )
     parser.add_argument(
         "--patch_file",
