@@ -6,7 +6,7 @@ def calculate_file_hash(file_path):
     """Calculate the SHA-256 hash of a file."""
     hash_sha256 = hashlib.sha256()
     with open(file_path, 'rb') as f:
-        for chunk in iter(lambda: f.read(4096), b""):
+        for chunk in iter(lambda: f.read(65536*32), b""):
             hash_sha256.update(chunk)
     return hash_sha256.hexdigest()
 
@@ -26,6 +26,7 @@ def find_duplicates_and_uniques(folder1, folder2):
             file_size = os.path.getsize(file_path)
             file_key = (file, file_size)  # (base name, size)
             folder1_files[file_key].append(file_path)
+            print("1: {}".format(file_path))
 
     # Collect files from the second folder and its subfolders, ignoring specified conditions
     for root, _, files in os.walk(folder2):
@@ -38,6 +39,7 @@ def find_duplicates_and_uniques(folder1, folder2):
             file_size = os.path.getsize(file_path)
             file_key = (file, file_size)  # (base name, size)
             folder2_files[file_key].append(file_path)
+            print("2: {}".format(file_path))
 
     duplicates = []
     unmatched_folder1 = set(folder1_files.keys())
@@ -48,6 +50,7 @@ def find_duplicates_and_uniques(folder1, folder2):
         for path1 in folder1_files[file_key]:
             for path2 in folder2_files[file_key]:
                 duplicates.append((path1, path2))
+                print("{} == {}".format(path1, path2))
         unmatched_folder1.remove(file_key)
         unmatched_folder2.remove(file_key)
 
@@ -58,12 +61,14 @@ def find_duplicates_and_uniques(folder1, folder2):
     folder1_hashes = {}
     for _, file_path in unmatched_folder1_files:
         file_hash = calculate_file_hash(file_path)
+        print("H1: {} = {}".format(file_path, file_hash))
         if file_hash not in folder1_hashes:
             folder1_hashes[file_hash] = []
         folder1_hashes[file_hash].append(file_path)
 
     for _, file_path in unmatched_folder2_files:
         file_hash = calculate_file_hash(file_path)
+        print("H2: {} = {}".format(file_path, file_hash))
         if file_hash in folder1_hashes:
             for matched_path in folder1_hashes[file_hash]:
                 duplicates.append((matched_path, file_path))
@@ -74,8 +79,10 @@ def find_duplicates_and_uniques(folder1, folder2):
     return duplicates, unique_folder1, unique_folder2
 
 if __name__ == "__main__":
-    folder1 = input("Enter the path to the first folder: ")
-    folder2 = input("Enter the path to the second folder: ")
+    # folder1 = input("Enter the path to the first folder: ")
+    # folder2 = input("Enter the path to the second folder: ")
+    folder1 = "/Volumes/Attic"
+    folder2 = "/Users/ed/Movies/Movies & TV"
 
     duplicates, unique_folder1, unique_folder2 = find_duplicates_and_uniques(folder1, folder2)
 

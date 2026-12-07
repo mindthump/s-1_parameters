@@ -50,7 +50,7 @@ class App:
                 if patch_file.is_file() and not patch_file.name.startswith(".")
             ]
         try:
-            with open(Path(self.patch_dir, '..', "patch_names.json")) as f:
+            with open(Path(self.patch_dir).parent / "patch_names.json") as f:
                 patch_name_data = f.read()
                 self.patch_names = json.loads(patch_name_data)
         except FileNotFoundError:
@@ -168,8 +168,7 @@ def parse_app_args(raw_args):
         "-d",
         help="Evaluate only specified files",
         action="store",
-        default="/Users/ed/Music/Roland S-1/S-1 Factory BACKUP"
-        # default = "/Users/ed/Music/S-1 Patches - All Factory + UPV 1+2"
+        default=str(Path(__file__).resolve().parent.parent / "samples" / "ROLAND S-1 - 64 Ambient Patterns - AE"),
     )
     parser.add_argument(
         "--patch_file",
@@ -177,7 +176,7 @@ def parse_app_args(raw_args):
         help="Evaluate only specified files",
         action="append",
     )
-    parser.add_argument("--csvname", "-c", default="patches.csv")
+    parser.add_argument("--csvname", "-c", default="ambient-patches.csv")
     return parser.parse_args()
 
 

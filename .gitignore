@@ -1,6 +1,5 @@
-/app.log
+/patch_analysis/app.log
 .DS_Store
 .idea/*
 __pycache__
-comb.py
 *.csv

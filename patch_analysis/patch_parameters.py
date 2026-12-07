@@ -1,5 +1,4 @@
 import logging
-import math
 from pathlib import Path
 import re
 
@@ -105,10 +104,8 @@ class PatchParameters:
                 display_value = PatchParameters.integer_to_twos_complement(int(value))
             case "CHOP":
                 display_value = PatchParameters.chop_pattern(int(value))
-            case "COMB":
-                # Eights, rounded up
-                display_value = math.ceil((int(value) / 8) * 10) / 10
-            case "MULT":
+            case "COMB" | "MULT":
+                # (N+1)/8; matches 7 display readings for COMB (see FORMAT.md)
                 display_value = round((int(value)+1) / 8, 1)
             case _:
                 display_value = f"Type: {param_def["TYPE"]} Value: {value}"
@@ -583,7 +580,7 @@ class PatchParameters:
             "NAME": "Delay Time",
             "LOCATION": "[DELAY] {tiME}",
             "TYPE": "INT",
-            "RANGE": (1, 740),
+            "RANGE": (0, 740),  # 0 seen in samples (FORMAT.md §2)
             "DEFAULT": "174",
         },
         # Delay Sync (TEMPO_SYNC) = ON
@@ -1014,7 +1011,7 @@ class PatchParameters:
             "NAME": "Riser Shape",
             "LOCATION": "{rS.Sh}",
             "TYPE": "INT",
-            "RANGE": (0, 100),
+            "RANGE": (-100, 100),  # manual says 0-100; -80 seen in samples
             "DEFAULT": "0",
         },
         "PRM1": {"NAME": "PRM 1", "LOCATION": "", "TYPE": "UNK", "DEFAULT": "0"},

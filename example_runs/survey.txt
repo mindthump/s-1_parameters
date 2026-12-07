@@ -1,0 +1,185 @@
+============================================================================== 
+FILES
+==============================================================================
+257 files, 181 distinct; 75 identical to Default; 180 distinct non-Default patterns analysed below.
+  duplicate set: S-1 ULTIMATE PATCHES VOLUME 1/BACKUP/S1_PTN4-04.PRM == S-1 ULTIMATE PATCHES VOLUME 2/BACKUP/S1_PTN3-04.PRM
+  duplicate set: S-1 ULTIMATE PATCHES VOLUME 1/BACKUP/S1_PTN4-05.PRM == S-1 ULTIMATE PATCHES VOLUME 2/BACKUP/S1_PTN1-05.PRM
+Files whose line keys/order differ from Default: 0 []
+
+============================================================================== 
+HEADER PARAMETERS (default value, then stats over patterns)
+==============================================================================
+LENG                     INT      def=16     changed=88   n=180    distinct=9    min=4       max=64      top: 16×92, 32×44, 64×29, 8×6, 48×3, 4×2
+SCALE                    DICT     def=1      changed=6    n=180    distinct=4    min=0       max=3       top: 1×174, 2×3, 0×2, 3×1
+TRANSPOSE                INT      def=0      changed=36   n=180    distinct=10   min=-24     max=24      top: 0×144, 12×25, -12×3, 24×2, 7×1, 6×1
+LEVEL                    INT      def=70     changed=154  n=180    distinct=57   min=20      max=127     top: 127×41, 70×26, 50×9, 55×8, 100×6, 117×6
+TEMPO                    DIV100   def=10000  changed=123  n=180    distinct=57   min=4000    max=21200   top: 10000×57, 12000×6, 11000×6, 12500×6, 9000×5, 13000×5
+SHUFFLE                  INT      def=0      changed=5    n=180    distinct=5    min=0       max=40      top: 0×175, 18×2, 23×1, 40×1, 30×1
+ARP_TYPE                 DICT     def=0      changed=32   n=180    distinct=7    min=0       max=7       top: 0×148, 7×14, 5×7, 6×4, 3×3, 2×2
+ARP_RATE                 DICT     def=2      changed=9    n=180    distinct=2    min=1       max=2       top: 2×171, 1×9
+MOTION_CC1               UNK      def=-1     changed=37   n=180    distinct=11   min=-1      max=102     top: -1×143, 74×12, 1×8, 102×6, 23×2, 30×2
+MOTION_CC2               UNK      def=-1     changed=16   n=180    distinct=11   min=-1      max=107     top: -1×164, 71×5, 19×2, 102×2, 30×1, 107×1
+MOTION_CC3               UNK      def=-1     changed=6    n=180    distinct=6    min=-1      max=102     top: -1×174, 102×2, 21×1, 19×1, 23×1, 72×1
+MOTION_CC4               UNK      def=-1     changed=3    n=180    distinct=4    min=-1      max=78      top: -1×177, 78×1, 19×1, 74×1
+MOTION_CC5               UNK      def=-1     changed=1    n=180    distinct=2    min=-1      max=23      top: -1×179, 23×1
+MOTION_CC6               UNK      def=-1     changed=0    n=180    distinct=1    min=-1      max=-1      top: -1×180  CONSTANT
+MOTION_CC7               UNK      def=-1     changed=0    n=180    distinct=1    min=-1      max=-1      top: -1×180  CONSTANT
+MOTION_CC8               UNK      def=-1     changed=0    n=180    distinct=1    min=-1      max=-1      top: -1×180  CONSTANT
+LFO_RATE                 DICT     def=120    changed=170  n=180    distinct=88   min=0       max=255     top: 18×11, 21×11, 120×10, 0×8, 15×7, 17×5  OUTSIDE DEF: [31, 32, 33, 34, 41, 42, 44, 48, 49, 52]
+LFO_WAVE_FORM            DICT     def=2      changed=78   n=180    distinct=6    min=0       max=5       top: 2×102, 4×24, 1×23, 0×18, 5×10, 3×3
+VCO_MOD_DEPTH            INT      def=0      changed=110  n=180    distinct=45   min=0       max=255     top: 0×70, 1×6, 7×6, 9×6, 10×5, 35×5
+VCO_RANGE                DICT     def=2      changed=104  n=180    distinct=6    min=0       max=5       top: 2×76, 3×47, 1×28, 0×15, 4×11, 5×3
+VCO_PULSE_WIDTH          INT      def=0      changed=111  n=180    distinct=58   min=0       max=255     top: 0×69, 255×26, 182×6, 34×6, 50×3, 225×3
+VCO_PWM_SOURCE           DICT     def=2      changed=26   n=180    distinct=3    min=0       max=2       top: 2×154, 1×19, 0×7
+VCO_PWM_LEVEL            INT      def=255    changed=97   n=180    distinct=63   min=0       max=255     top: 255×83, 0×20, 249×3, 190×3, 199×2, 219×2
+VCO_SAW_LEVEL            INT      def=0      changed=139  n=180    distinct=68   min=0       max=255     top: 255×55, 0×41, 181×3, 124×3, 196×2, 211×2
+VCO_SUB_LEVEL            INT      def=0      changed=117  n=180    distinct=63   min=0       max=255     top: 0×63, 255×41, 41×4, 61×3, 67×2, 172×2
+VCO_SUB_TYPE             DICT     def=2      changed=38   n=180    distinct=3    min=0       max=2       top: 2×142, 0×27, 1×11
+VCO_NOISE_LEVEL          INT      def=0      changed=81   n=180    distinct=45   min=0       max=255     top: 0×99, 5×9, 14×5, 8×4, 6×4, 23×3
+VCF_CUTOFF               INT      def=255    changed=173  n=180    distinct=117  min=0       max=255     top: 255×7, 61×5, 87×5, 50×4, 67×3, 14×3
+VCF_RESONANCE            INT      def=0      changed=117  n=180    distinct=72   min=0       max=255     top: 0×63, 1×9, 255×5, 22×4, 46×4, 14×4
+VCF_ENV_DEPTH            INT      def=0      changed=158  n=180    distinct=89   min=0       max=255     top: 0×22, 255×22, 252×10, 240×5, 164×5, 219×3
+VCF_MOD_DEPTH            INT      def=0      changed=116  n=180    distinct=60   min=0       max=255     top: 0×64, 2×9, 3×7, 4×7, 6×6, 18×5
+VCF_KEY_FOLLOW           INT      def=0      changed=95   n=180    distinct=51   min=0       max=255     top: 0×85, 255×15, 42×9, 20×6, 67×4, 87×3
+VCA_ENV_MODE             DICT     def=1      changed=24   n=180    distinct=2    min=0       max=1       top: 1×156, 0×24
+ENV_TRG_MODE             DICT     def=2      changed=50   n=180    distinct=3    min=0       max=2       top: 2×130, 0×33, 1×17
+ENV_ATTACK               INT      def=0      changed=78   n=180    distinct=53   min=0       max=236     top: 0×102, 6×8, 2×5, 8×3, 9×3, 86×2
+ENV_DECAY                INT      def=84     changed=172  n=180    distinct=108  min=0       max=255     top: 0×9, 84×8, 189×7, 82×5, 50×5, 144×4
+ENV_SUSTAIN              INT      def=51     changed=176  n=180    distinct=86   min=0       max=255     top: 0×51, 255×12, 82×4, 51×4, 1×4, 16×3
+ENV_RELEASE              INT      def=42     changed=179  n=180    distinct=114  min=0       max=254     top: 0×16, 143×5, 125×4, 68×4, 127×3, 109×3
+ASSIGN_MODE              DICT     def=2      changed=45   n=180    distinct=4    min=0       max=3       top: 2×135, 0×26, 1×13, 3×6
+CHORD_VOICE2_SW          DICT     def=1      changed=0    n=180    distinct=1    min=1       max=1       top: 1×180  CONSTANT
+CHORD_VOICE3_SW          DICT     def=1      changed=1    n=180    distinct=2    min=0       max=1       top: 1×179, 0×1
+CHORD_VOICE4_SW          DICT     def=1      changed=0    n=180    distinct=1    min=1       max=1       top: 1×180  CONSTANT
+CHORD_VOICE2_KEY_SHIFT   INT      def=12     changed=14   n=180    distinct=5    min=-12     max=12      top: 12×166, -12×8, 3×3, 4×2, -11×1
+CHORD_VOICE3_KEY_SHIFT   INT      def=7      changed=13   n=180    distinct=5    min=-12     max=9       top: 7×167, -12×10, 9×1, 3×1, -11×1
+CHORD_VOICE4_KEY_SHIFT   INT      def=5      changed=24   n=180    distinct=7    min=4       max=12      top: 5×156, 4×9, 6×8, 10×3, 12×2, 7×1
+VCO_BEND_SENS            INT      def=20     changed=88   n=180    distinct=9    min=0       max=240     top: 20×92, 0×53, 120×21, 240×5, 121×4, 10×2
+VCF_BEND_SENS            INT      def=0      changed=79   n=180    distinct=41   min=0       max=255     top: 0×101, 255×20, 138×9, 120×4, 20×3, 69×3
+LFO_MOD_DEPTH            INT      def=30     changed=103  n=180    distinct=34   min=0       max=255     top: 30×77, 6×15, 3×10, 5×10, 4×8, 8×6
+PORTAMENTO_MODE          DICT     def=0      changed=29   n=180    distinct=3    min=0       max=2       top: 0×151, 1×20, 2×9
+PORTAMENTO_TIME          INT      def=30     changed=27   n=180    distinct=17   min=1       max=189     top: 30×153, 10×5, 40×4, 20×3, 64×2, 37×2
+NOISE_MODE               DICT     def=0      changed=83   n=180    distinct=2    min=0       max=1       top: 0×97, 1×83
+LFO_MODE                 DICT     def=0      changed=2    n=180    distinct=2    min=0       max=1       top: 0×178, 1×2
+FINE_TUNE                INT      def=128    changed=29   n=180    distinct=9    min=124     max=145     top: 128×151, 129×8, 130×6, 125×6, 131×3, 126×3
+TEMPO_SYNC               DICT     def=1      changed=10   n=180    distinct=2    min=0       max=1       top: 1×170, 0×10
+CHORUS                   DICT     def=0      changed=69   n=180    distinct=5    min=0       max=4       top: 0×111, 2×39, 4×15, 1×13, 3×2
+DELAY_LEVEL              INT      def=0      changed=134  n=180    distinct=85   min=0       max=255     top: 0×46, 255×9, 178×5, 168×4, 14×4, 125×3
+DELAY_TIME               INT      def=174    changed=8    n=180    distinct=7    min=0       max=206     top: 174×172, 192×2, 65×2, 206×1, 53×1, 0×1
+DELAY_TEMPO              DICT     def=14     changed=66   n=180    distinct=11   min=0       max=15      top: 14×114, 13×12, 15×11, 12×9, 6×8, 10×8
+DELAY_FEEDBACK           INT      def=136    changed=64   n=180    distinct=26   min=0       max=216     top: 136×116, 210×10, 0×9, 176×8, 52×6, 140×4
+DELAY_LOW_CUT            DICT     def=12     changed=54   n=180    distinct=10   min=0       max=17      top: 12×126, 17×24, 11×9, 13×7, 14×6, 15×3
+DELAY_HIGH_CUT           DICT     def=14     changed=52   n=180    distinct=13   min=0       max=14      top: 14×128, 0×20, 12×9, 13×7, 10×3, 8×2
+DELAY_SW                 UNK      def=1      changed=0    n=180    distinct=1    min=1       max=1       top: 1×180  CONSTANT
+REVERB_TYPE              DICT     def=5      changed=85   n=180    distinct=7    min=0       max=6       top: 5×95, 0×26, 3×23, 1×16, 6×15, 2×3
+REVERB_TIME              INT      def=200    changed=113  n=180    distinct=42   min=0       max=255     top: 200×67, 0×17, 255×15, 93×14, 220×6, 240×5
+REVERB_LEVEL             INT      def=0      changed=156  n=180    distinct=98   min=0       max=255     top: 0×24, 255×8, 198×6, 159×4, 121×4, 161×3
+REVERB_PRE_DELAY         INT      def=20     changed=51   n=180    distinct=21   min=0       max=100     top: 20×129, 0×9, 30×7, 10×6, 35×4, 33×4
+REVERB_LOW_CUT           DICT     def=12     changed=47   n=180    distinct=12   min=0       max=17      top: 12×133, 17×17, 11×11, 14×6, 15×3, 8×2
+REVERB_HIGH_CUT          DICT     def=13     changed=41   n=180    distinct=12   min=2       max=14      top: 13×139, 11×9, 10×7, 6×5, 2×4, 4×3
+REVERB_DENSITY           INT      def=10     changed=41   n=180    distinct=8    min=0       max=10      top: 10×139, 0×28, 5×5, 8×3, 9×2, 6×1
+OSC_DRAW_SW              DICT     def=0      changed=86   n=180    distinct=3    min=0       max=2       top: 0×94, 1×53, 2×33
+OSC_DRAW_MULT            MULT     def=7      changed=94   n=180    distinct=46   min=7       max=255     top: 7×86, 112×18, 12×11, 47×6, 53×4, 15×4
+OSC_DRAW_P1              SPLIT_TC def=46492  changed=61   n=180    distinct=11   min=9963    max=64454   top: 46492×119, 25700×32, 44444×12, 46550×5, 42652×5, 64412×2
+OSC_DRAW_P2              SPLIT_TC def=59342  changed=54   n=180    distinct=10   min=100     max=59342   top: 59342×126, 25700×29, 51387×12, 58047×4, 100×3, 59331×2
+OSC_DRAW_P3              SPLIT_TC def=6400   changed=55   n=180    distinct=11   min=156     max=59904   top: 6400×125, 25700×29, 58069×12, 7680×4, 156×3, 3110×2
+OSC_DRAW_P4              SPLIT_TC def=19250  changed=60   n=180    distinct=10   min=16152   max=64751   top: 19250×120, 25700×29, 64751×12, 25650×6, 23105×4, 47949×3
+OSC_DRAW_P5              SPLIT_TC def=19300  changed=57   n=180    distinct=10   min=5365    max=40092   top: 19300×123, 40092×29, 5641×12, 5365×5, 23140×4, 39936×3
+OSC_DRAW_P6              SPLIT_TC def=6450   changed=53   n=180    distinct=9    min=5665    max=50209   top: 6450×127, 40092×29, 12323×12, 7745×4, 25650×3, 5665×2
+OSC_DRAW_P7              SPLIT_TC def=59136  changed=55   n=180    distinct=11   min=156     max=59224   top: 59136×125, 40092×29, 19005×12, 57856×4, 156×3, 13534×2
+OSC_DRAW_P8              SPLIT_TC def=46542  changed=60   n=180    distinct=11   min=1486    max=56270   top: 46542×120, 40092×29, 25687×12, 1486×5, 42687×4, 25700×3
+OSC_CHOP_TYPE            UNK      def=0      changed=0    n=180    distinct=1    min=0       max=0       top: 0×180  CONSTANT
+OSC_CHOP_OVERTONE        INT      def=100    changed=80   n=180    distinct=19   min=0       max=200     top: 100×100, 200×25, 0×17, 110×14, 80×4, 40×4
+OSC_CHOP_COMB_TYPE       UNK      def=0      changed=0    n=180    distinct=1    min=0       max=0       top: 0×180  CONSTANT
+OSC_CHOP_COMB            COMB     def=7      changed=100  n=180    distinct=33   min=7       max=255     top: 7×80, 246×25, 255×20, 59×14, 11×4, 80×3
+OSC_CHOP_PWM             CHOP     def=65535  changed=43   n=180    distinct=26   min=992     max=65535   top: 65535×137, 59366×3, 54619×3, 8191×3, 47035×3, 64575×3
+OSC_CHOP_SAW             CHOP     def=65535  changed=49   n=180    distinct=32   min=3       max=65535   top: 65535×131, 24566×3, 60343×3, 54187×3, 32766×3, 34944×3
+OSC_CHOP_SUB             CHOP     def=65535  changed=31   n=180    distinct=22   min=255     max=65535   top: 65535×149, 56175×3, 34283×3, 21845×3, 56795×2, 46007×2
+OSC_CHOP_NOISE           CHOP     def=65535  changed=14   n=180    distinct=10   min=1       max=65535   top: 65535×166, 255×4, 61289×3, 10713×1, 58709×1, 1×1
+RISER_MODE               DICT     def=0      changed=10   n=180    distinct=4    min=0       max=3       top: 0×170, 3×7, 1×2, 2×1
+RISER_SW                 UNK      def=0      changed=0    n=180    distinct=1    min=0       max=0       top: 0×180  CONSTANT
+RISER_CTRL               UNK      def=0      changed=0    n=180    distinct=1    min=0       max=0       top: 0×180  CONSTANT
+RISER_BEAT               UNK      def=0      changed=0    n=180    distinct=1    min=0       max=0       top: 0×180  CONSTANT
+RISER_RESO               INT      def=50     changed=11   n=180    distinct=6    min=0       max=65      top: 50×169, 40×5, 30×2, 35×2, 0×1, 65×1
+RISER_LEVEL              INT      def=70     changed=36   n=180    distinct=7    min=17      max=90      top: 70×144, 50×31, 90×1, 60×1, 17×1, 30×1
+DM_ASSIGN_X              DICT     def=5      changed=4    n=180    distinct=3    min=3       max=7       top: 5×176, 3×3, 7×1
+DM_ASSIGN_Y              DICT     def=6      changed=32   n=180    distinct=7    min=1       max=8       top: 6×148, 2×18, 1×6, 3×3, 7×2, 8×2
+DM_ASSIGN_TAP            UNK      def=0      changed=0    n=180    distinct=1    min=0       max=0       top: 0×180  CONSTANT
+DM_ASSIGN_FF             UNK      def=0      changed=0    n=180    distinct=1    min=0       max=0       top: 0×180  CONSTANT
+DM_SENS_X                INT      def=5      changed=2    n=180    distinct=3    min=3       max=10      top: 5×178, 3×1, 10×1
+DM_SENS_Y                INT      def=5      changed=12   n=180    distinct=4    min=1       max=5       top: 5×168, 3×5, 1×4, 2×3
+LFO_KEY_TRIG             DICT     def=0      changed=33   n=180    distinct=2    min=0       max=1       top: 0×147, 1×33
+LFO_SYNC                 DICT     def=0      changed=43   n=180    distinct=2    min=0       max=1       top: 0×137, 1×43
+RISER_SHAPE              INT      def=0      changed=4    n=180    distinct=4    min=-80     max=0       top: 0×176, -10×2, -50×1, -80×1
+PRM1                     UNK      def=0      changed=0    n=180    distinct=1    min=0       max=0       top: 0×180  CONSTANT
+PRM2                     UNK      def=0      changed=0    n=180    distinct=1    min=0       max=0       top: 0×180  CONSTANT
+PRM3                     UNK      def=0      changed=0    n=180    distinct=1    min=0       max=0       top: 0×180  CONSTANT
+PRM4                     UNK      def=0      changed=0    n=180    distinct=1    min=0       max=0       top: 0×180  CONSTANT
+PRM5                     UNK      def=0      changed=0    n=180    distinct=1    min=0       max=0       top: 0×180  CONSTANT
+PRM6                     UNK      def=0      changed=0    n=180    distinct=1    min=0       max=0       top: 0×180  CONSTANT
+PRM7                     UNK      def=0      changed=0    n=180    distinct=1    min=0       max=0       top: 0×180  CONSTANT
+PRM8                     UNK      def=0      changed=0    n=180    distinct=1    min=0       max=0       top: 0×180  CONSTANT
+PRM9                     UNK      def=0      changed=0    n=180    distinct=1    min=0       max=0       top: 0×180  CONSTANT
+PRM10                    UNK      def=0      changed=0    n=180    distinct=1    min=0       max=0       top: 0×180  CONSTANT
+PRM11                    UNK      def=0      changed=0    n=180    distinct=1    min=0       max=0       top: 0×180  CONSTANT
+
+============================================================================== 
+CONDITIONAL VALUES
+==============================================================================
+LFO_RATE         when LFO_SYNC=0   n=137    distinct=84   min=0       max=255     top: 120×10, 87×5, 66×4, 65×4, 0×3, 129×3
+LFO_RATE         when LFO_SYNC=1   n=43     distinct=13   min=0       max=25      top: 18×10, 21×8, 0×5, 15×5, 3×3, 17×3
+DELAY_TIME       when TEMPO_SYNC=0   n=10     distinct=7    min=0       max=206     top: 174×2, 192×2, 65×2, 206×1, 53×1, 0×1
+DELAY_TIME       when TEMPO_SYNC=1   n=170    distinct=1    min=174     max=174     top: 174×170
+DELAY_TEMPO      when TEMPO_SYNC=0   n=10     distinct=6    min=0       max=15      top: 14×3, 13×2, 10×2, 15×1, 11×1, 0×1
+DELAY_TEMPO      when TEMPO_SYNC=1   n=170    distinct=11   min=0       max=15      top: 14×111, 15×10, 13×10, 12×9, 6×8, 10×6
+VCO_PULSE_WIDTH  when VCO_PWM_SOURCE=0   n=7      distinct=6    min=0       max=255     top: 94×2, 0×1, 194×1, 196×1, 152×1, 255×1
+VCO_PULSE_WIDTH  when VCO_PWM_SOURCE=1   n=19     distinct=11   min=0       max=251     top: 34×6, 0×3, 151×2, 169×1, 63×1, 9×1
+VCO_PULSE_WIDTH  when VCO_PWM_SOURCE=2   n=154    distinct=46   min=0       max=255     top: 0×65, 255×25, 182×6, 50×3, 225×3, 149×3
+VCO_MOD_DEPTH    when VCO_PWM_SOURCE=0   n=7      distinct=5    min=0       max=14      top: 0×2, 10×2, 5×1, 14×1, 2×1
+VCO_MOD_DEPTH    when VCO_PWM_SOURCE=1   n=19     distinct=10   min=0       max=154     top: 0×9, 41×2, 154×1, 32×1, 30×1, 108×1
+VCO_MOD_DEPTH    when VCO_PWM_SOURCE=2   n=154    distinct=39   min=0       max=255     top: 0×59, 1×6, 9×6, 7×5, 35×5, 27×5
+DELAY_SW         when TEMPO_SYNC=0   n=10     distinct=1    min=1       max=1       top: 1×10
+DELAY_SW         when TEMPO_SYNC=1   n=170    distinct=1    min=1       max=1       top: 1×170
+OSC_DRAW_MULT    when OSC_DRAW_SW=0   n=94     distinct=18   min=7       max=255     top: 7×58, 112×8, 47×6, 12×4, 63×3, 22×2
+OSC_DRAW_MULT    when OSC_DRAW_SW=1   n=53     distinct=22   min=7       max=248     top: 7×15, 112×10, 12×7, 15×3, 248×1, 154×1
+OSC_DRAW_MULT    when OSC_DRAW_SW=2   n=33     distinct=20   min=7       max=255     top: 7×13, 52×2, 48×1, 152×1, 149×1, 101×1
+OSC_CHOP_COMB    when OSC_CHOP_TYPE=0   n=180    distinct=33   min=7       max=255     top: 7×80, 246×25, 255×20, 59×14, 11×4, 80×3
+RISER_SW         when RISER_MODE=0   n=170    distinct=1    min=0       max=0       top: 0×170
+RISER_SW         when RISER_MODE=1   n=2      distinct=1    min=0       max=0       top: 0×2
+RISER_SW         when RISER_MODE=2   n=1      distinct=1    min=0       max=0       top: 0×1
+RISER_SW         when RISER_MODE=3   n=7      distinct=1    min=0       max=0       top: 0×7
+
+============================================================================== 
+STEP_NOTE
+==============================================================================
+NOTEn (active voices)    n=8072   distinct=81   min=12      max=113     top: 72×664, 79×527, 74×527, 60×522, 76×487, 81×411
+VELOn (active voices)    n=8072   distinct=40   min=32      max=127     top: 127×4641, 100×3066, 121×44, 89×42, 75×35, 126×19
+LENGn (active voices)    n=8072   distinct=42   min=0       max=100     top: 100×5128, 80×843, 70×161, 8×149, 41×147, 0×136
+Voices per step:         {0: 7774, 1: 1626, 2: 766, 3: 502, 4: 852}
+Steps with voice gaps (e.g. NOTE1=-1, NOTE2 set): 20
+Inactive voices with VELO/LENG != 0: 0
+SUBSTEP on active steps: {0: 3731, 1: 8, 2: 5, 9: 2}
+SUBSTEP on empty steps:  {0: 7774}
+PROB on active steps:    {2: 3, 3: 7, 4: 1, 5: 2, 10: 3733}
+PROB on empty steps:     {10: 7774}
+Active steps beyond header LENG: 25 of 3746
+Last active step vs LENG (per pattern): {'last < LENG': 86, 'last == LENG': 91, 'last > LENG': 3}
+
+============================================================================== 
+STEP_MOTION
+==============================================================================
+M1   n=4801   distinct=128  min=0       max=127     top: 77×70, 36×68, 75×68, 79×67, 80×66, 18×65
+M2   n=2064   distinct=128  min=0       max=127     top: 36×30, 32×29, 33×28, 38×28, 78×27, 35×27
+M3   n=822    distinct=115  min=0       max=114     top: 102×15, 103×14, 12×13, 99×13, 101×13, 100×13
+M4   n=87     distinct=44   min=0       max=125     top: 94×5, 106×5, 97×4, 90×3, 91×3, 93×3
+M5   n=65     distinct=52   min=43      max=106     top: 55×2, 61×2, 69×2, 70×2, 74×2, 75×2
+M6   (no values)
+M7   (no values)
+M8   (no values)
+PB   n=188    distinct=89   min=-8192   max=8191    top: 0×11, 8191×8, 640×5, 1920×4, 2816×4, 3456×4
+Motion rows with data, by substep 1-8: {1: 806, 2: 781, 3: 793, 4: 764, 5: 798, 6: 781, 7: 771, 8: 755}
+Motion rows with data beyond header LENG: 0
+Lane has data vs MOTION_CCn assigned (count of pattern×lane):
+  data=False CC assigned=False : 1377
+  data=True  CC assigned=True  : 63
+MOTION_CCn values (all lanes): n=1440   distinct=17   min=-1      max=107     top: -1×1377, 74×14, 102×10, 1×8, 71×7, 23×5
