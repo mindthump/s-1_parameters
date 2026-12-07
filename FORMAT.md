@@ -2,9 +2,9 @@
 
 Status tags: **[confirmed]** holds in every sample, or the device or manual says so directly ·
 **[likely]** strong evidence, not tested on the device · **[guess]** a plausible reading only.
-Evidence comes from `patch_analysis/survey.py` (output in `example_runs/survey.txt`) over 180 distinct
+Evidence comes from `s1 survey` (src/s1_patches/survey.py) (output in `example_runs/survey.txt`) over 180 distinct
 non-Default patterns, plus the manual (`documentation/`). Per-parameter names, panel locations, value
-lists and defaults are in `PatchParameters.param_definitions`. This file covers structure,
+lists and defaults are in `PARAMS` in `src/s1_patches/params.py`. This file covers structure,
 encodings and evidence.
 
 ## 1. File layout
@@ -28,7 +28,7 @@ encodings and evidence.
 
 ## 2. Header
 
-Mostly covered by `param_definitions`. Findings from the survey:
+Mostly covered by `PARAMS`. Findings from the survey:
 
 - **[confirmed]** `TEMPO` = BPM × 100 (4000–21200 seen).
 - **[likely]** `LFO_RATE` depends on `LFO_SYNC`. Sync=1 means it's a position in the note-value list

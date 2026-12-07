@@ -4,7 +4,7 @@ What each `.PRM` parameter does to the sound and how it's used in practice. FORM
 file encoding; this file covers the music. Sources:
 
 - **Manual**: `documentation/Roland S-1 Manual.pdf` (v1.02, Apr 2023), cited as (M p.N).
-- **Corpus**: how the 180 distinct sample patterns use each parameter, from `patch_analysis/survey.py`.
+- **Corpus**: how the 180 distinct sample patterns use each parameter, from `s1 survey`.
 - **Synth knowledge**: general subtractive-synthesis practice and the SH-101, which the S-1's voice is
   modelled on. Statements from this source alone are marked *(synth knowledge)*.
 
@@ -70,7 +70,7 @@ So recorded motion moves a parameter in half-resolution steps. *(likely; check t
 | `OSC_CHOP_OVERTONE` | 103 | Chop intensity, 0–200. 0 = off; 100 = the chopped steps are fully muted; over 100 = they flip phase, so the overtones overtake the fundamental. Turning it gives hollow, vocal or ring-mod-like tones. |
 | `OSC_CHOP_PWM/SAW/SUB/NOISE` | – | Which 16ths of the cycle are cut, separately per mixer source. Regular patterns (every other step) emphasise specific harmonics; irregular ones sound metallic. On the sub the pattern repeats per oscillator cycle. |
 | `OSC_CHOP_COMB` | 104 | Repeats the chop pattern 1.0–32.0 times per cycle, a comb-filter-like metallic tone that rises with the value. The manual warns of noise on high notes. No effect above about 1 kHz. |
-| `OSC_CHOP_TYPE`, `OSC_CHOP_COMB_TYPE` | – | Not in the v1.02 manual. Always 0. Probably newer-firmware options. |
+| `OSC_CHOP_TYPE`, `OSC_CHOP_COMB_TYPE` | – | Not in the manual. Always 0. Undocumented (firmware 1.02 is current); needs an experiment. |
 
 ## 6. Filter (M p.15–17)
 
@@ -148,7 +148,7 @@ intermittent sound, the second half a continuous "downer".
 |---|---|
 | `RISER_MODE` | Off (NOISE knob = noise level), Sync (bursts on the off-beat of quarter notes), Quick Interval (bursts speed up as you turn), Quick Pan (pans faster as you turn). |
 | `RISER_RESO` | Shrillness, 0–100. |
-| `RISER_SHAPE` | Envelope of each burst: 0 = saw, 100 = square. Samples have negatives, so newer firmware probably extends the range. |
+| `RISER_SHAPE` | Envelope of each burst: 0 = saw, 100 = square. Samples have negatives (down to −80), so the real range is probably −100..100, undocumented. |
 | `RISER_LEVEL` | Volume of the riser. |
 | `RISER_SW`, `RISER_CTRL`, `RISER_BEAT` | **Likely live state, not saved**: the manual says the riser's position on the NOISE knob "is not saved to the pattern". These are always 0. |
 
@@ -158,8 +158,8 @@ Hold the D-MOTION button and tilt the unit: **roll** (left/right) = `DM_ASSIGN_X
 (forward/back) = `DM_ASSIGN_Y`. Targets: Mod (vibrato or growl at `LFO_MOD_DEPTH`), filter
 cutoff, resonance, pitch bend (range `VCO_BEND_SENS` / `VCF_BEND_SENS`), pan, expression (volume, down only), delay
 level, reverb level. The defaults are roll = pan and pitch = expression; the corpus most often changes pitch to
-Freq (18). `DM_SENS_X/Y` and `DM_ASSIGN_TAP/FF` aren't in the v1.02 manual: newer-firmware sensitivity
-and probably extra gestures.
+Freq (18). `DM_SENS_X/Y` and `DM_ASSIGN_TAP/FF` aren't in the manual, and 1.02 is the latest firmware, so they're undocumented: likely tilt
+sensitivity and extra gestures.
 
 ## 13. Sequencer data (M p.32–46)
 
@@ -204,11 +204,12 @@ Starting points expressed as file values; the rest stay at Default.
 
 ## 15. Implications for the format work
 
-- The CC chart gives a name for almost every header key, confirming most `param_definitions` mappings.
+- The CC chart gives a name for almost every header key, confirming most `PARAMS` mappings.
   Keys with no CC: the sequencer and pattern items, the riser and D-MOTION items, the reverb
   sub-parameters and the `PRM*` keys.
 - **Fast auditioning without file round trips:** send CCs over USB MIDI to hear a parameter change, then
   save the pattern and export once to see the stored value. That gives the mapping from 0–127 CC
   values to 0–255 file values directly.
-- The v1.02 manual predates `DM_SENS_*`, `DM_ASSIGN_TAP/FF`, negative `RISER_SHAPE` and the chop types.
-  A newer manual or the firmware release notes would likely explain several `UNK` keys.
+- The unit runs firmware 1.02, the latest Roland has released, and the manual matches it. So
+  `DM_SENS_*`, `DM_ASSIGN_TAP/FF`, negative `RISER_SHAPE` and the chop types are undocumented,
+  and only experiments on the device will explain them.

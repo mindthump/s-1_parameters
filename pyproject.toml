@@ -1,0 +1,16 @@
+[project]
+name = "s1-patches"
+version = "0.2.0"
+description = "Read, analyse and write Roland S-1 .PRM pattern files"
+requires-python = ">=3.13"
+dependencies = []
+
+[project.scripts]
+s1 = "s1_patches.cli:main"
+
+[dependency-groups]
+dev = ["pytest"]
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"

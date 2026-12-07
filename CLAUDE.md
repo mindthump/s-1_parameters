@@ -7,7 +7,7 @@ Plain text, line-oriented, bespoke format.
 ## Goal
 
 Understand the format well enough to read and eventually write patterns reliably.
-The CSV report from `patches.py` was a means (comparing values while listening to the
+The CSV report (`s1 csv`) was a means (comparing values while listening to the
 sounds), not the end product.
 
 ## Device facts
@@ -22,23 +22,30 @@ sounds), not the end product.
   may be mixed in. `patch_names.json` was typed from the packs' spec sheets. Many patterns have no name.
 - Wish: carry the pattern name inside the .PRM file. Whether the device tolerates an extra or
   unknown line is an open question (an import test).
+- The owner's unit runs system program 1.02 (checked 2026-12-07: hold [STEP] at power-on), the latest
+  release, matching `documentation/`'s manual. Settings missing from the manual are undocumented.
 - The owner has already mined the manual's MIDI implementation for parameter meanings.
 
 ## Repo layout
 
 - `FORMAT.md`: the format spec. Every claim is tagged **confirmed / likely / guess** with its evidence,
   followed by open questions and the experiments on the hardware that would settle them.
-- `patch_analysis/patch_parameters.py`: `PatchParameters.param_definitions` holds per-parameter
-  name, panel location, type, range and default. It's the working knowledge base. Entries typed
-  `UNK` are the owner's to-do list, not oversights.
-- `patch_analysis/patches.py`: folder → CSV report (uses pandas). Defaults to a folder under `samples/`.
+- `src/s1_patches/` (package, `pyproject.toml` at the root, uv-managed):
+  - `prm.py`: `Pattern` reads and writes .PRM files (header dict, notes, motion). Every sample
+    round-trips byte-exact; keep it that way.
+  - `params.py`: `PARAMS` holds per-parameter name, panel location, type, range, default and MIDI CC.
+    It's the working knowledge base. Entries typed `UNK` are the owner's to-do list, not oversights.
+    `display()` decodes values (context-aware, e.g. `LFO_RATE` vs `LFO_SYNC`).
+  - `survey.py`: corpus statistics. `cli.py`: the `s1` command (`survey`, `show`, `diff`, `csv`).
+- `tests/`: pytest. Sample-based tests skip when `samples/` is absent.
+- `SOUND_GUIDE.md`: what each parameter does musically, with CC numbers and recipes.
 - `samples/`: working copies of every pattern file (all are copies of originals stored elsewhere).
   `samples/S-1 Patch Default.PRM` is the init pattern. The ULTIMATE volumes carry `patch_names.json`
   beside their `BACKUP/` folders. Code must reference only paths inside this repo.
-- `example_runs/`: old CSV outputs from `patches.py`, usable as regression baselines.
+- `example_runs/`: `survey.txt` (tracked baseline of `s1 survey`) and old CSV reports (untracked).
 - `documentation/`: manual PDF, deep-dive video.
-- `pairs/`: reserved for controlled hardware experiments (one change per pattern vs. Default).
-  Practicality is still under discussion because of the slow import/export.
+- `pairs/`: exports from controlled experiments on the device (one change per slot vs. Default, see
+  FORMAT.md §5). Compare with `s1 diff`. Local only for now.
 
 ## Structural facts already established (see FORMAT.md for status)
 
@@ -51,7 +58,6 @@ sounds), not the end product.
 
 ## Working conventions
 
-- Python ≥3.13, managed with uv. Prefer stdlib for new analysis scripts. Keep pandas in
-  `patches.py` only (declare it in `pyproject.toml` if it stays).
+- Python ≥3.13, uv. Stdlib only at runtime; pytest is the one dev dependency.
+- Run: `uv run s1 <command>`; test: `uv run pytest`. Add a test with any new parsing or decoding logic.
 - Phase 1 is analysis: survey scripts, FORMAT.md updates. Editing/writing tools come later.
-- How tests run is TBD. New parsing logic still gets a small assert-based check.

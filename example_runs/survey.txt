@@ -1,4 +1,5 @@
-============================================================================== 
+
+==============================================================================
 FILES
 ==============================================================================
 257 files, 181 distinct; 75 identical to Default; 180 distinct non-Default patterns analysed below.
@@ -6,7 +7,7 @@ FILES
   duplicate set: S-1 ULTIMATE PATCHES VOLUME 1/BACKUP/S1_PTN4-05.PRM == S-1 ULTIMATE PATCHES VOLUME 2/BACKUP/S1_PTN1-05.PRM
 Files whose line keys/order differ from Default: 0 []
 
-============================================================================== 
+==============================================================================
 HEADER PARAMETERS (default value, then stats over patterns)
 ==============================================================================
 LENG                     INT      def=16     changed=88   n=180    distinct=9    min=4       max=64      top: 16×92, 32×44, 64×29, 8×6, 48×3, 4×2
@@ -123,7 +124,7 @@ PRM9                     UNK      def=0      changed=0    n=180    distinct=1   
 PRM10                    UNK      def=0      changed=0    n=180    distinct=1    min=0       max=0       top: 0×180  CONSTANT
 PRM11                    UNK      def=0      changed=0    n=180    distinct=1    min=0       max=0       top: 0×180  CONSTANT
 
-============================================================================== 
+==============================================================================
 CONDITIONAL VALUES
 ==============================================================================
 LFO_RATE         when LFO_SYNC=0   n=137    distinct=84   min=0       max=255     top: 120×10, 87×5, 66×4, 65×4, 0×3, 129×3
@@ -149,7 +150,7 @@ RISER_SW         when RISER_MODE=1   n=2      distinct=1    min=0       max=0   
 RISER_SW         when RISER_MODE=2   n=1      distinct=1    min=0       max=0       top: 0×1
 RISER_SW         when RISER_MODE=3   n=7      distinct=1    min=0       max=0       top: 0×7
 
-============================================================================== 
+==============================================================================
 STEP_NOTE
 ==============================================================================
 NOTEn (active voices)    n=8072   distinct=81   min=12      max=113     top: 72×664, 79×527, 74×527, 60×522, 76×487, 81×411
@@ -160,12 +161,12 @@ Steps with voice gaps (e.g. NOTE1=-1, NOTE2 set): 20
 Inactive voices with VELO/LENG != 0: 0
 SUBSTEP on active steps: {0: 3731, 1: 8, 2: 5, 9: 2}
 SUBSTEP on empty steps:  {0: 7774}
-PROB on active steps:    {2: 3, 3: 7, 4: 1, 5: 2, 10: 3733}
-PROB on empty steps:     {10: 7774}
+PROB on active steps: {2: 3, 3: 7, 4: 1, 5: 2, 10: 3733}
+PROB on empty steps:  {10: 7774}
 Active steps beyond header LENG: 25 of 3746
 Last active step vs LENG (per pattern): {'last < LENG': 86, 'last == LENG': 91, 'last > LENG': 3}
 
-============================================================================== 
+==============================================================================
 STEP_MOTION
 ==============================================================================
 M1   n=4801   distinct=128  min=0       max=127     top: 77×70, 36×68, 75×68, 79×67, 80×66, 18×65
