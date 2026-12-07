@@ -53,3 +53,12 @@ def test_cc_numbers_unique():
 def test_diff_of_identical_files_is_clean(capsys):
     assert main(["diff", str(DEFAULT_FILE), str(DEFAULT_FILE)]) == 0
     assert "0 differing lines" in capsys.readouterr().out
+
+
+@needs_samples
+def test_diff_against_folder(capsys):
+    folder = SAMPLES / "S-1 Factory BACKUP"
+    assert main(["diff", str(DEFAULT_FILE), str(folder)]) == 1  # bank 1 holds the factory presets
+    out = capsys.readouterr().out
+    assert out.count("## S1_PTN") == 64
+    assert "## S1_PTN4-16.PRM\n0 differing lines" in out  # initialized slot == Default

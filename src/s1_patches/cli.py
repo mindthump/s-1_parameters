@@ -48,7 +48,17 @@ def show(args) -> None:
 
 
 def diff(args) -> int:
-    a, b = Pattern.read(args.a), Pattern.read(args.b)
+    """Diff A against B; if B is a folder, diff A against every .PRM in it (e.g. Default vs an export)."""
+    if not args.b.is_dir():
+        return diff_patterns(Pattern.read(args.a), Pattern.read(args.b))
+    a, status = Pattern.read(args.a), 0
+    for f in sorted(args.b.glob("*.PRM")):
+        print(f"\n## {f.name}")
+        status |= diff_patterns(a, Pattern.read(f))
+    return status
+
+
+def diff_patterns(a: Pattern, b: Pattern) -> int:
     changes = 0
     for key in [*a.header, *(k for k in b.header if k not in a.header)]:
         va, vb = a.header.get(key), b.header.get(key)
@@ -95,7 +105,7 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--all", action="store_true", help="include values equal to the default")
     s.set_defaults(func=show)
 
-    s = sub.add_parser("diff", help="line-by-line differences between two patterns (exit 1 if any)")
+    s = sub.add_parser("diff", help="line-by-line differences between two patterns, or one pattern and each file in a folder (exit 1 if any)")
     s.add_argument("a", type=Path)
     s.add_argument("b", type=Path)
     s.set_defaults(func=diff)

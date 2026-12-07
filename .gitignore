@@ -4,3 +4,5 @@ __pycache__
 *.csv
 /samples/
 /documentation/
+/pairs/*/before/
+/pairs/*/after/

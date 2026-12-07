@@ -89,6 +89,8 @@ Mostly covered by `PARAMS`. Findings from the survey:
 
 ## 5. Open questions and experiments on the device
 
+The first session's slot-by-slot plan is in `pairs/session1/CHECKLIST.md`.
+
 Export-only experiments are cheap. Initialize the slots, make one change per slot on the device,
 export once, and diff each file against Default. Up to 63 questions per export.
 
