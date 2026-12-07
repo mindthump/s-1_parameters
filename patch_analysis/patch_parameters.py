@@ -412,7 +412,7 @@ class PatchParameters:
             "NAME": "Envelope Trigger Mode",
             "LOCATION": "[ENV TRIG]",
             "TYPE": "DICT",
-            "VALUES": {"0": "LFO", "1": "Gate", "2": "Trigger"},
+            "VALUES": {"0": "LFO", "1": "Gate", "2": "Gate+Trig"},
             "DEFAULT": "2",
         },
         "ENV_ATTACK": {
