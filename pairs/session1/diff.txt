@@ -1,0 +1,166 @@
+
+## S1_PTN3-01.PRM
+RISER_SHAPE                    0 -> -100    (100 -> 0)
+1 differing lines
+
+## S1_PTN3-02.PRM
+0 differing lines
+
+## S1_PTN3-03.PRM
+FINE_TUNE                    128 -> 255     (128 -> 255)
+1 differing lines
+
+## S1_PTN3-04.PRM
+FINE_TUNE                    128 -> 0       (128 -> 0)
+1 differing lines
+
+## S1_PTN3-05.PRM
+0 differing lines
+
+## S1_PTN3-06.PRM
+0 differing lines
+
+## S1_PTN3-07.PRM
+0 differing lines
+
+## S1_PTN3-08.PRM
+0 differing lines
+
+## S1_PTN3-09.PRM
+ASSIGN_MODE                    2 -> 3       (Poly -> Chord)
+CHORD_VOICE2_SW                1 -> 0       (On -> Off)
+2 differing lines
+
+## S1_PTN3-10.PRM
+ASSIGN_MODE                    2 -> 3       (Poly -> Chord)
+CHORD_VOICE4_SW                1 -> 0       (On -> Off)
+CHORD_VOICE3_KEY_SHIFT         7 -> 3       (7 -> 3)
+3 differing lines
+
+## S1_PTN3-11.PRM
+VCO_MOD_DEPTH                  0 -> 255     (0 -> 255)
+LFO_SYNC                       0 -> 1       (Off -> On)
+2 differing lines
+
+## S1_PTN3-12.PRM
+TEMPO_SYNC                     1 -> 0       (On -> Off)
+DELAY_TIME                   174 -> 255     (174 -> 255)
+2 differing lines
+
+## S1_PTN3-13.PRM
+0 differing lines
+
+## S1_PTN3-14.PRM
+0 differing lines
+
+## S1_PTN3-16.PRM
+0 differing lines
+
+## S1_PTN4-01.PRM
+0 differing lines
+
+## S1_PTN4-02.PRM
+STEP_NOTE 1: LENG1=0->80 NOTE1=-1->72 VELO1=0->100
+1 differing lines
+
+## S1_PTN4-03.PRM
+STEP_NOTE 1: LENG1=0->80 NOTE1=-1->72 VELO1=0->1
+STEP_NOTE 2: LENG1=0->80 NOTE1=-1->72 VELO1=0->64
+STEP_NOTE 3: LENG1=0->80 NOTE1=-1->72 VELO1=0->127
+STEP_NOTE 4: LENG1=0->1 NOTE1=-1->72 VELO1=0->100
+STEP_NOTE 5: LENG1=0->50 NOTE1=-1->72 VELO1=0->100
+STEP_NOTE 6: LENG1=0->99 NOTE1=-1->72 VELO1=0->100
+6 differing lines
+
+## S1_PTN4-04.PRM
+STEP_NOTE 1: LENG1=0->100 NOTE1=-1->72 VELO1=0->100
+STEP_NOTE 2: LENG1=0->90 NOTE1=-1->72 VELO1=0->100
+2 differing lines
+
+## S1_PTN4-05.PRM
+STEP_NOTE 1: LENG1=0->100 NOTE1=-1->72 VELO1=0->100
+STEP_NOTE 2: LENG1=0->80 NOTE1=-1->72 VELO1=0->100
+2 differing lines
+
+## S1_PTN4-06.PRM
+STEP_NOTE 1: LENG1=0->100 NOTE1=-1->72 VELO1=0->100
+STEP_NOTE 2: LENG1=0->80 NOTE1=-1->74 VELO1=0->100
+2 differing lines
+
+## S1_PTN4-07.PRM
+STEP_NOTE 1: LENG1=0->80 NOTE1=-1->72 PROB=10->9 VELO1=0->100
+STEP_NOTE 2: LENG1=0->80 NOTE1=-1->72 PROB=10->5 VELO1=0->100
+STEP_NOTE 3: LENG1=0->80 NOTE1=-1->72 PROB=10->0 VELO1=0->100
+STEP_NOTE 4: LENG1=0->80 NOTE1=-1->72 VELO1=0->100
+STEP_NOTE 5: LENG1=0->80 NOTE1=-1->72 VELO1=0->100
+5 differing lines
+
+## S1_PTN4-08.PRM
+VCF_RESONANCE                  0 -> 115     (0 -> 115)
+STEP_NOTE 1: LENG1=0->80 NOTE1=-1->72 VELO1=0->100
+STEP_NOTE 2: LENG1=0->80 NOTE1=-1->72 SUBSTEP=0->1 VELO1=0->100
+STEP_NOTE 3: LENG1=0->80 NOTE1=-1->72 SUBSTEP=0->2 VELO1=0->100
+STEP_NOTE 4: LENG1=0->80 NOTE1=-1->72 SUBSTEP=0->3 VELO1=0->100
+STEP_NOTE 5: LENG1=0->80 NOTE1=-1->72 SUBSTEP=0->4 VELO1=0->100
+STEP_NOTE 6: LENG1=0->80 NOTE1=-1->72 SUBSTEP=0->5 VELO1=0->100
+STEP_NOTE 7: LENG1=0->80 NOTE1=-1->72 SUBSTEP=0->6 VELO1=0->100
+STEP_NOTE 8: LENG1=0->80 NOTE1=-1->72 SUBSTEP=0->7 VELO1=0->100
+STEP_NOTE 9: LENG1=0->80 NOTE1=-1->72 SUBSTEP=0->8 VELO1=0->100
+STEP_NOTE 10: LENG1=0->80 NOTE1=-1->72 SUBSTEP=0->9 VELO1=0->100
+STEP_NOTE 11: LENG1=0->80 NOTE1=-1->72 SUBSTEP=0->10 VELO1=0->100
+STEP_NOTE 12: LENG1=0->80 NOTE1=-1->72 SUBSTEP=0->11 VELO1=0->100
+STEP_NOTE 13: LENG1=0->80 NOTE1=-1->72 SUBSTEP=0->12 VELO1=0->100
+STEP_NOTE 14: LENG1=0->80 NOTE1=-1->72 SUBSTEP=0->13 VELO1=0->100
+STEP_NOTE 15: LENG1=0->80 NOTE1=-1->72 SUBSTEP=0->13 VELO1=0->100
+STEP_NOTE 16: LENG1=0->80 NOTE1=-1->72 VELO1=0->100
+17 differing lines
+
+## S1_PTN4-09.PRM
+MOTION_CC1                    -1 -> 74      (- -> VCF_CUTOFF)
+MOTION_CC2                    -1 -> 71      (- -> VCF_RESONANCE)
+MOTION_CC3                    -1 -> 24      (- -> VCF_ENV_DEPTH)
+MOTION_CC4                    -1 -> 25      (- -> VCF_MOD_DEPTH)
+MOTION_CC5                    -1 -> 73      (- -> ENV_ATTACK)
+MOTION_CC6                    -1 -> 75      (- -> ENV_DECAY)
+MOTION_CC7                    -1 -> 92      (- -> DELAY_LEVEL)
+MOTION_CC8                    -1 -> 91      (- -> REVERB_LEVEL)
+STEP_NOTE 1: LENG1=0->80 NOTE1=-1->72 VELO1=0->100
+STEP_MOTION 11: M1=-1->67 M2=-1->75 M3=-1->73 M4=-1->72 M5=-1->78 M6=-1->67 M7=-1->70 M8=-1->123
+10 differing lines
+
+## S1_PTN4-10.PRM
+MOTION_CC1                    -1 -> 74      (- -> VCF_CUTOFF)
+MOTION_CC2                    -1 -> 71      (- -> VCF_RESONANCE)
+STEP_NOTE 1: LENG1=0->80 NOTE1=-1->72 VELO1=0->100
+STEP_NOTE 2: LENG1=0->80 NOTE1=-1->72 VELO1=0->100
+STEP_NOTE 3: LENG1=0->80 NOTE1=-1->72 VELO1=0->100
+STEP_MOTION 11: M1=-1->0
+STEP_MOTION 21: M1=-1->127
+STEP_MOTION 31: M1=-1->63 M2=-1->63
+8 differing lines
+
+## S1_PTN4-11.PRM
+OSC_DRAW_SW                    0 -> 1       (Off -> Step)
+OSC_DRAW_P1                46492 -> 57906   ((-100, -75) -> (50, -30))
+OSC_DRAW_P8                46542 -> 2766    ((-50, -75) -> (-50, 10))
+3 differing lines
+
+## S1_PTN4-12.PRM
+OSC_CHOP_PWM               65535 -> 65534   (◼◼◼◼◼◼◼◼◼◼◼◼◼◼◼◼ -> ◻◼◼◼◼◼◼◼◼◼◼◼◼◼◼◼)
+OSC_CHOP_SAW               65535 -> 32767   (◼◼◼◼◼◼◼◼◼◼◼◼◼◼◼◼ -> ◼◼◼◼◼◼◼◼◼◼◼◼◼◼◼◻)
+2 differing lines
+
+## S1_PTN4-13.PRM
+0 differing lines
+
+## S1_PTN4-14.PRM
+DM_SENS_X                      5 -> 6       (5 -> 6)
+1 differing lines
+
+## S1_PTN4-15.PRM
+TEMPO_SYNC                     1 -> 0       (On -> Off)
+1 differing lines
+
+## S1_PTN4-16.PRM
+RISER_MODE                     0 -> 1       (Off -> Sync)
+1 differing lines

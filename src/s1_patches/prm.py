@@ -9,6 +9,9 @@ VOICES = 4
 EMPTY_NOTE = -1
 EMPTY_MOTION = -1
 EMPTY_PB = -32768
+# SUBSTEP code -> display: o = play, _ = rest, x = no such division (export session 1)
+SUBSTEP_PATTERNS = ("oxxx", "ooxx", "ooox", "oooo", "oo__", "o_ox", "_o_x", "__ox", "oo_x",
+                    "ooo_", "o_o_", "_o_o", "o__o", "_oo_")
 
 Fields = dict[str, int]
 

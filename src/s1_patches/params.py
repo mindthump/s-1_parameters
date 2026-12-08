@@ -514,7 +514,7 @@ PARAMS = {
         "NAME": "Delay Time",
         "LOCATION": "[DELAY] {tiME}",
         "TYPE": "INT",
-        "RANGE": (0, 740),  # 0 seen in samples (FORMAT.md §2)
+        "RANGE": (0, 255),  # 255 = 740 ms, default 174 shows 500 ms (FORMAT.md §2)
         "DEFAULT": "174",
     },
     # Delay Sync (TEMPO_SYNC) = ON
@@ -714,8 +714,8 @@ PARAMS = {
         "RANGE": (0, 255),
         "DEFAULT": 7, # 1
     },  # (N+1)/8
-    # Oscillator Draw Pads SPLIT_TC: Binary representation split in 2 halves,
-    # then "Two's Complement" each into an integer (with _higher_ index first)
+    # Oscillator Draw Pads SPLIT_TC: two signed bytes per value, low byte = odd pad, high byte = even pad
+    # (P1 = pads 1/2 ... P8 = pads 15/16; confirmed by export session 1)
     "OSC_DRAW_P1": {
         "NAME": "Oscillator Draw A 1/2",
         "LOCATION": "[DRAW] {ForM}",
@@ -953,7 +953,7 @@ PARAMS = {
         "NAME": "Riser Shape",
         "LOCATION": "{rS.Sh}",
         "TYPE": "INT",
-        "RANGE": (-100, 100),  # manual says 0-100; -80 seen in samples
+        "RANGE": (-100, 0),  # displays as value + 100, i.e. the manual's 0-100
         "DEFAULT": "0",
     },
     "PRM1": {"NAME": "PRM 1", "LOCATION": "", "TYPE": "UNK", "DEFAULT": "0"},
@@ -1012,6 +1012,8 @@ def display(key: str, value: int, header: dict[str, int] | None = None):
         return value
     if key == "LFO_RATE" and header is not None and header.get("LFO_SYNC") == 0:
         return value  # free-running rate 0-255; the note-value list applies only when synced
+    if key == "RISER_SHAPE":
+        return value + 100
     if key.startswith("MOTION_CC"):
         return CC_NAMES.get(value, value) if value != -1 else "-"
     match d["TYPE"]:
@@ -1020,8 +1022,7 @@ def display(key: str, value: int, header: dict[str, int] | None = None):
         case "DIV100":
             return value / 100
         case "SPLIT_TC":
-            # Two signed bytes, one per draw pad, as (low byte, high byte). Old note: the S-1 shows
-            # them switched, e.g. (pad 2, pad 1). Pad order not yet verified.
+            # Two signed bytes, one per draw pad: (odd pad = low byte, even pad = high byte)
             return _signed_byte(value & 0xFF), _signed_byte(value >> 8)
         case "CHOP":
             # Bit 0 = pad 1; filled square = pad on

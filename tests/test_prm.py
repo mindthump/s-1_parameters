@@ -40,6 +40,7 @@ def test_display_decoders():
     assert display("LFO_RATE", 120, {"LFO_SYNC": 0}) == 120
     assert display("MOTION_CC1", 74) == "VCF_CUTOFF"
     assert display("TEMPO", 12050) == 120.5
+    assert display("RISER_SHAPE", -100) == 0 and display("RISER_SHAPE", 0) == 100
     assert note_name(60) == "C4"
 
 
@@ -62,3 +63,15 @@ def test_diff_against_folder(capsys):
     out = capsys.readouterr().out
     assert out.count("## S1_PTN") == 64
     assert "## S1_PTN4-16.PRM\n0 differing lines" in out  # initialized slot == Default
+
+
+RESULTS = SAMPLES.parent / "pairs" / "session1" / "results"
+
+
+@pytest.mark.skipif(not RESULTS.exists(), reason="export session 1 results not present")
+def test_session1_show_decodes_substeps_and_prob(capsys):
+    main(["show", str(RESULTS / "S1_PTN4-08.PRM")])
+    out = capsys.readouterr().out
+    assert "substep=ooxx" in out and "substep=_oo_" in out
+    main(["show", str(RESULTS / "S1_PTN4-07.PRM")])
+    assert "prob=0%" in capsys.readouterr().out

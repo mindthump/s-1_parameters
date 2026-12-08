@@ -8,7 +8,7 @@ from pathlib import Path
 
 from . import survey
 from .params import PARAMS, display, is_default
-from .prm import EMPTY_MOTION, EMPTY_PB, Pattern, note_name
+from .prm import EMPTY_MOTION, EMPTY_PB, SUBSTEP_PATTERNS, Pattern, note_name
 
 
 def pattern_label(path: Path) -> str:
@@ -31,8 +31,8 @@ def show(args) -> None:
         if voices := p.voices(step):
             f = p.notes[step]
             notes = "  ".join(f"{note_name(n)}/{v}/{g}" for n, v, g in voices)
-            extra = "".join([f"  substep={f['SUBSTEP']}" if f["SUBSTEP"] else "",
-                             f"  prob={f['PROB']}" if f["PROB"] != 10 else ""])
+            extra = "".join([f"  substep={SUBSTEP_PATTERNS[f['SUBSTEP']]}" if f["SUBSTEP"] else "",
+                             f"  prob={f['PROB'] * 10}%" if f["PROB"] != 10 else ""])
             after = "  (after LAST)" if step > p.header["LENG"] else ""
             print(f"  {step:>2}: {notes}{extra}{after}")
     lanes = {i: p.header[f"MOTION_CC{i}"] for i in range(1, 9) if p.header[f"MOTION_CC{i}"] != -1}
