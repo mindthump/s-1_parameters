@@ -514,7 +514,7 @@ PARAMS = {
         "NAME": "Delay Time",
         "LOCATION": "[DELAY] {tiME}",
         "TYPE": "INT",
-        "RANGE": (0, 255),  # 255 = 740 ms, default 174 shows 500 ms (FORMAT.md §2)
+        "RANGE": (0, 255),  # non-linear: 0=1 ms, 54=100, 99=250, 174=500, 255=740 (FORMAT.md §2)
         "DEFAULT": "174",
     },
     # Delay Sync (TEMPO_SYNC) = ON

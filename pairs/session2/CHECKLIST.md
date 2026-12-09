@@ -30,22 +30,22 @@ Init it and start that slot again; that's cheaper than a confusing result.
 
 | Slot | Question | Change | Seen |
 |---|---|---|---|
-| 2-01 | **E10** `DELAY_TIME` minimum | DELAY menu (pad [13]): d.Syn = OFF; tiME fully down | display ____ |
-| 2-02 | `DELAY_TIME` scale, low | d.Syn = OFF; tiME as close to 100 as you can get | display ____ |
-| 2-03 | `DELAY_TIME` scale, middle | d.Syn = OFF; tiME as close to 250 as you can get | display ____ |
-| 2-04 | `DELAY_TIME` maximum (clean redo of session 1) | d.Syn = OFF; tiME fully up | display ____ |
-| 2-05 | **E11** Synced LFO rate list, last entry | Menu LFO.S = On; then the **RATE knob in the LFO section** fully clockwise | display ____ |
-| 2-06 | Synced LFO rate list, first entry | Menu LFO.S = On; LFO section RATE fully counter-clockwise | display ____ |
-| 2-07 | Free LFO rate maximum | LFO section RATE fully clockwise (LFO.S stays Off) | display ____ |
-| 2-08 | **E1** Does gate 100 slide in Mono mode with portamento? | [SHIFT] + [POLY]: `Mono`. [SHIFT] + [PORTA ON]: `On`. Step input steps 1 and 2; step edit: step 1 gate 100, step 2 note D5 | glide heard? ____ |
-| 2-09 | **E1** Same, Mono without portamento | [SHIFT] + [POLY]: `Mono`; step input steps 1 and 2; step 1 gate 100; step 2 note D5 | legato (no retrigger)? ____ |
+| 2-01 | **E10** `DELAY_TIME` minimum | DELAY menu (pad [13]): d.Syn = OFF; tiME fully down | display 1 |
+| 2-02 | `DELAY_TIME` scale, low | d.Syn = OFF; tiME as close to 100 as you can get | display 100 |
+| 2-03 | `DELAY_TIME` scale, middle | d.Syn = OFF; tiME as close to 250 as you can get | display 250 |
+| 2-04 | `DELAY_TIME` maximum (clean redo of session 1) | d.Syn = OFF; tiME fully up | display 740 |
+| 2-05 | **E11** Synced LFO rate list, last entry | Menu LFO.S = On; then the **RATE knob in the LFO section** fully clockwise | display 128 |
+| 2-06 | Synced LFO rate list, first entry | Menu LFO.S = On; LFO section RATE fully counter-clockwise | display 8_1 |
+| 2-07 | Free LFO rate maximum | LFO section RATE fully clockwise (LFO.S stays Off) | display r. 0 (turned CCW by mistake: min, not max) |
+| 2-08 | **E1** Does gate 100 slide in Mono mode with portamento? | [SHIFT] + [POLY]: `Mono`. [SHIFT] + [PORTA ON]: `On`. Step input steps 1 and 2; step edit: step 1 gate 100, step 2 note D5 | glide heard? yes |
+| 2-09 | **E1** Same, Mono without portamento | [SHIFT] + [POLY]: `Mono`; step input steps 1 and 2; step 1 gate 100; step 2 note D5 | two distinct notes (retriggered) |
 | 2-10 | **E1** Tie across three steps | Step input step 1. Tie on step 1 (fills step 2). Then tie on step 2 (step 3 must be empty) | |
-| 2-11 | **E1** The other tie method (Ver. 1.02, p.35) | [STEP] dark, [REC] lit, step 1 selected: hold keyboard pad C and press [HOLD] | |
-| 2-12 | **E1** Real-time recording of a long note | [REC] lit, then [PLAY] (`rEc`): hold one keyboard pad for about three steps once, release, stop | steps covered ____ |
+| 2-11 | **E1** The other tie method (Ver. 1.02, p.35) | [STEP] dark, [REC] lit, step 1 selected: hold keyboard pad C and press [HOLD] | pad C; tie reached step 2 (file stores B3 = 59, see notes) |
+| 2-12 | **E1** Real-time recording of a long note | [REC] lit, then [PLAY] (`rEc`): hold one keyboard pad for about three steps once, release, stop | 5 steps (4–8); sounded as one note |
 | 2-13 | **E5** Riser mode values | Menu rS.Md = `qUiv` | |
 | 2-14 | **E5** Riser mode values | Menu rS.Md = `qvPn` | |
-| 2-15 | **E5** D-MOTION items | [SHIFT] + [D-MOTION]: **write every name in the list**. Change the second item after roLL/Ptch (the first was r.SnS in session 1) by one step | names: |
-| 2-16 | **E5** D-MOTION items | Same list: change the next item after the one in 2-15 by one step | which item ____ |
+| 2-15 | **E5** D-MOTION items | [SHIFT] + [D-MOTION]: **write every name in the list**. Change the second item after roLL/Ptch (the first was r.SnS in session 1) by one step | names: roLL, Ptch, r.SnS, P.SnS (nothing else). Set r.SnS = 6 |
+| 2-16 | **E5** D-MOTION items | Same list: change the next item after the one in 2-15 by one step | P.SnS = 6 |
 
 ## Export
 

@@ -31,13 +31,16 @@ encodings and evidence.
 Mostly covered by `PARAMS`. Findings from the survey:
 
 - **[confirmed]** `TEMPO` = BPM × 100 (4000–21200 seen).
-- **[likely]** `LFO_RATE` depends on `LFO_SYNC`. Sync=1 means it's a position in the note-value list
-  (0–25 seen; the list has 31 entries). Sync=0 means a free rate from 0 to 255.
+- **[confirmed]** `LFO_RATE` depends on `LFO_SYNC`. Sync=1 means a position in the 31-entry note-value
+  list, 0 = `8_1` to 30 = `128` (export session 2 (`pairs/session2/`)). Sync=0 means a free rate; 0 displays `r. 0`, and the maximum
+  is presumably 255 (not yet read on the device).
 - **[confirmed]** `TEMPO_SYNC` is the delay's sync switch (`d.Syn`), not a global tempo setting (export session 1 (`pairs/session1/`)).
 - **[likely]** `DELAY_TIME` is used only when `TEMPO_SYNC`=0. It stays at 174 in all 170 synced
-  patterns. `DELAY_TEMPO` keeps its value while unsynced. The file range is 0–255, roughly linear to
-  the display's 1–740 ms: default 174 shows 500 ms (174 × 740/255 ≈ 505), and 255 was saved at
-  740 ms. The minimum still needs a clean reading (slot 3-12 was noted as minimum but stored 255).
+  patterns. `DELAY_TEMPO` keeps its value while unsynced.
+- **[confirmed]** `DELAY_TIME` runs 0–255 for the display's 1–740 ms, on a non-linear curve (export session 2 (`pairs/session2/`);
+  174 from the default): 0 → 1 ms, 54 → 100, 99 → 250, 174 → 500, 255 → 740. Finer below 100 ms
+  (about 1.8 ms per step), about 3 ms per step above. The exact curve is unknown; `display()` shows
+  the raw value.
 - **[confirmed]** `OSC_DRAW_P1..P8`: each is a 16-bit value holding two signed bytes, one per pad: low byte
   = odd pad, high byte = even pad, so P1 = pads 1/2 and P8 = pads 15/16 (export session 1 (`pairs/session1/`): Default reads
   −100, −75 … −75 on the device; setting pads 1, 2, 16 changed exactly those bytes). Observed bytes stay within ±100: `25700`=0x6464 → (+100,+100),
@@ -50,8 +53,9 @@ Mostly covered by `PARAMS`. Findings from the survey:
 - **[confirmed]** `RISER_SHAPE` = display − 100: the file range is −100..0 for the manual's 0–100
   (0 = saw, 100 = square). Display 0 stored −100; the default 0 displays 100 (export session 1 (`pairs/session1/`)). The corpus
   (−80..0) fits.
-- **[confirmed]** `FINE_TUNE` runs 0–255, centre 128. `RISER_MODE` 1 = `SynC`. `ASSIGN_MODE` 3 = Chord;
-  the chord voice switches and key shifts are stored as set (export session 1 (`pairs/session1/`)).
+- **[confirmed]** `FINE_TUNE` runs 0–255, centre 128. `RISER_MODE` 1 = `SynC`, 2 = `qUiv`, 3 = `qvPn`.
+  `ASSIGN_MODE` 0 = Mono, 3 = Chord; the chord voice switches and key shifts are stored as set.
+  `PORTAMENTO_MODE` 1 = On (export sessions 1 and 2).
 - **[confirmed]** The slot number isn't in the file: a pattern copied with COPY is byte-identical to
   its source (export session 1 (`pairs/session1/`)). Init and a factory reset both give exactly the Default file.
 - **[likely]** `MOTION_CC1..8` = the MIDI CC number recorded in motion lane n, or −1 if unassigned
@@ -65,8 +69,10 @@ Mostly covered by `PARAMS`. Findings from the survey:
     Hi.Ct), so `OSC_CHOP_TYPE`, `OSC_CHOP_COMB_TYPE` and `DELAY_SW` aren't set there.
   - `RISER_SW/CTRL/BEAT` don't record the riser's live state ([NOISE] at r.50 left them unchanged),
     as the manual says.
-- **[guess]** The `*_SW` suffix means an on/off switch. `DM_*` = D-MOTION (gyro sensor) assignments:
-  X = roll, Y = pitch. TAP and FF may be further D-MOTION gestures.
+- **[confirmed]** The D-MOTION menu holds only roLL, Ptch, r.SnS and P.SnS. `DM_SENS_X` = r.SnS and
+  `DM_SENS_Y` = P.SnS, stored as displayed (export session 2 (`pairs/session2/`)). So `DM_ASSIGN_TAP/FF` aren't set from that menu.
+- **[guess]** The `*_SW` suffix means an on/off switch. TAP and FF may be D-MOTION gestures the S-1's
+  firmware doesn't expose (perhaps shared with another AIRA Compact model).
 
 ## 3. STEP_NOTE lines
 
@@ -79,8 +85,12 @@ Mostly covered by `PARAMS`. Findings from the survey:
   velocity 100, gate 80 (export session 1 (`pairs/session1/`)).
 - **[confirmed]** A tie = gate 100 plus the same note in the next step. A tie made with [HOLD] stores
   exactly that, with the second step at gate 90 (80 when entered by hand). Gate 100 into a different
-  note sounds as two separate notes in Poly mode: no slide (export session 1 (`pairs/session1/`)). 5084 corpus voices follow the same
+  note sounds as two separate notes in Poly mode, and in Mono mode too; with Mono and portamento On it
+  glides. So gate 100 alone isn't a slide (export sessions 1 and 2). 5084 corpus voices follow the same
   note at gate 100.
+- **[confirmed]** Ties chain: a tie across three steps stores gates 100, 100, 90. A note held for five
+  steps in real-time recording stores gates 100, 100, 100, 100, 79 and plays as one note (export session 2 (`pairs/session2/`)).
+  None of the tie methods tried (step pad + [HOLD], keyboard pad + [HOLD], real-time) stores gate 0.
 - **[guess]** `LENGn=0` on a sounding voice (136 cases, outside the manual's range): 121 of them follow
   the same note at gate 100, so it's probably tie-related. Meaning unknown.
 - **[confirmed]** Voices usually fill from 1 upward, but 20 steps have gaps (e.g. voice 1 empty, voice 2 set).
@@ -120,18 +130,14 @@ The first session's slot-by-slot plan is in `pairs/session1/CHECKLIST.md`.
 Export-only experiments are cheap. Initialize the slots, make one change per slot on the device,
 export once, and diff each file against Default. Up to 63 questions per export.
 
-| # | Question | Slot setup on the device |
-|---|---|---|
-Session 1 (2026-12-07) settled E2–E4, E6, E7 and E9 and most of E1 and E5; results are in §2–§4.
-Still open:
+Session 1 (2026-12-07) settled E2–E4, E6, E7 and E9 and most of E1 and E5. Session 2 (2026-12-08)
+settled E10, E11 and the slide half of E1. Results are in §2–§4. Still open:
 
 | # | Question | Slot setup on the device |
 |---|---|---|
-| E1 | What is `LENGn=0` on a sounding voice? Does gate 100 slide in Mono mode? | Mono + portamento, gate 100 into a different note; look for a device action that stores gate 0 |
-| E5 | `OSC_CHOP_TYPE`, `OSC_CHOP_COMB_TYPE`, `RISER_SW/CTRL/BEAT`, `DM_ASSIGN_TAP/FF`, `DELAY_SW` | Not in their menus; try the remaining D-MOTION items and shortcut button combinations |
-| E8 | `PRM1..11` | Not the global menu items. Unknown |
-| E10 | `DELAY_TIME` minimum | d.Syn OFF, tiME to minimum (redo of slot 3-12) |
-| E11 | Synced `LFO_RATE` list length | LFO.S On, the LFO section's RATE knob to maximum (redo of 3-11, which turned the OSC mod depth) |
+| E1 | What is `LENGn=0` on a sounding voice? | Not any tie method. Perhaps an import from another tool, or real-time recording with a very short press: try one in a later session |
+| E5 | `OSC_CHOP_TYPE`, `OSC_CHOP_COMB_TYPE`, `RISER_SW/CTRL/BEAT`, `DM_ASSIGN_TAP/FF`, `DELAY_SW` | Not in their menus. Perhaps unused by the S-1. An import test (set them in a file, load, listen) is the remaining route |
+| E8 | `PRM1..11` | Not the global menu items. Unknown; same import-test route |
 
 Import experiments need a full round trip, so batch them all into one session:
 

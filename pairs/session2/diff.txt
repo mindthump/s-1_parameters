@@ -1,0 +1,82 @@
+
+## S1_PTN2-01.PRM
+TEMPO_SYNC                     1 -> 0       (On -> Off)
+DELAY_TIME                   174 -> 0       (174 -> 0)
+2 differing lines
+
+## S1_PTN2-02.PRM
+TEMPO_SYNC                     1 -> 0       (On -> Off)
+DELAY_TIME                   174 -> 54      (174 -> 54)
+2 differing lines
+
+## S1_PTN2-03.PRM
+TEMPO_SYNC                     1 -> 0       (On -> Off)
+DELAY_TIME                   174 -> 99      (174 -> 99)
+2 differing lines
+
+## S1_PTN2-04.PRM
+TEMPO_SYNC                     1 -> 0       (On -> Off)
+DELAY_TIME                   174 -> 255     (174 -> 255)
+2 differing lines
+
+## S1_PTN2-05.PRM
+LFO_RATE                     120 -> 30      (120 -> 128)
+LFO_SYNC                       0 -> 1       (Off -> On)
+2 differing lines
+
+## S1_PTN2-06.PRM
+LFO_RATE                     120 -> 0       (120 -> 8_1)
+LFO_SYNC                       0 -> 1       (Off -> On)
+2 differing lines
+
+## S1_PTN2-07.PRM
+LFO_RATE                     120 -> 0       (120 -> 0)
+1 differing lines
+
+## S1_PTN2-08.PRM
+ASSIGN_MODE                    2 -> 0       (Poly -> Mono)
+PORTAMENTO_MODE                0 -> 1       (Off -> On)
+STEP_NOTE 1: LENG1=0->100 NOTE1=-1->72 VELO1=0->100
+STEP_NOTE 2: LENG1=0->80 NOTE1=-1->74 VELO1=0->100
+4 differing lines
+
+## S1_PTN2-09.PRM
+ASSIGN_MODE                    2 -> 0       (Poly -> Mono)
+STEP_NOTE 1: LENG1=0->100 NOTE1=-1->72 VELO1=0->100
+STEP_NOTE 2: LENG1=0->80 NOTE1=-1->74 VELO1=0->100
+3 differing lines
+
+## S1_PTN2-10.PRM
+STEP_NOTE 1: LENG1=0->100 NOTE1=-1->72 VELO1=0->100
+STEP_NOTE 2: LENG1=0->100 NOTE1=-1->72 VELO1=0->100
+STEP_NOTE 3: LENG1=0->90 NOTE1=-1->72 VELO1=0->100
+3 differing lines
+
+## S1_PTN2-11.PRM
+STEP_NOTE 1: LENG1=0->100 NOTE1=-1->59 VELO1=0->100
+STEP_NOTE 2: LENG1=0->80 NOTE1=-1->59 VELO1=0->100
+2 differing lines
+
+## S1_PTN2-12.PRM
+STEP_NOTE 4: LENG1=0->100 NOTE1=-1->64 VELO1=0->100
+STEP_NOTE 5: LENG1=0->100 NOTE1=-1->64 VELO1=0->100
+STEP_NOTE 6: LENG1=0->100 NOTE1=-1->64 VELO1=0->100
+STEP_NOTE 7: LENG1=0->100 NOTE1=-1->64 VELO1=0->100
+STEP_NOTE 8: LENG1=0->79 NOTE1=-1->64 VELO1=0->100
+5 differing lines
+
+## S1_PTN2-13.PRM
+RISER_MODE                     0 -> 2       (Off -> Quick Interval)
+1 differing lines
+
+## S1_PTN2-14.PRM
+RISER_MODE                     0 -> 3       (Off -> Quick Pan)
+1 differing lines
+
+## S1_PTN2-15.PRM
+DM_SENS_X                      5 -> 6       (5 -> 6)
+1 differing lines
+
+## S1_PTN2-16.PRM
+DM_SENS_Y                      5 -> 6       (5 -> 6)
+1 differing lines

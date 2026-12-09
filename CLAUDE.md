@@ -25,6 +25,8 @@ sounds), not the end product.
 - The owner's unit runs system program 1.02 (checked 2026-12-07: hold [STEP] at power-on), the latest
   release, matching `documentation/`'s manual. Settings missing from the manual are undocumented.
 - The owner has already mined the manual's MIDI implementation for parameter meanings.
+- To read a stored value without changing it (manual p.70, "Value displayed only"): hold [STEP] or [PATTERN]
+  and turn the knob; for a [SHIFT]-layer parameter, hold [PATTERN] + [STEP] and turn the knob.
 - Display codes are 7-segment spellings; the manual's text extraction renders the "M" glyph as "N"
   and its "W" glyph (an upside-down A) as "ľ" (`M.Prb` = Master Probability, `rS.Md` = Riser Mode, `CoMb`, `tiME`, `LoW`). Write them with M and W.
 
