@@ -40,7 +40,7 @@ Init it and start that slot again; that's cheaper than a confusing result.
 | 2-08 | **E1** Does gate 100 slide in Mono mode with portamento? | [SHIFT] + [POLY]: `Mono`. [SHIFT] + [PORTA ON]: `On`. Step input steps 1 and 2; step edit: step 1 gate 100, step 2 note D5 | glide heard? yes |
 | 2-09 | **E1** Same, Mono without portamento | [SHIFT] + [POLY]: `Mono`; step input steps 1 and 2; step 1 gate 100; step 2 note D5 | two distinct notes (retriggered) |
 | 2-10 | **E1** Tie across three steps | Step input step 1. Tie on step 1 (fills step 2). Then tie on step 2 (step 3 must be empty) | |
-| 2-11 | **E1** The other tie method (Ver. 1.02, p.35) | [STEP] dark, [REC] lit, step 1 selected: hold keyboard pad C and press [HOLD] | pad C; tie reached step 2 (file stores B3 = 59, see notes) |
+| 2-11 | **E1** The other tie method (Ver. 1.02, p.35) | [STEP] dark, [REC] lit, step 1 selected: hold keyboard pad C and press [HOLD] | pad B3 (probably; file stores 59 = B3); tie reached step 2 |
 | 2-12 | **E1** Real-time recording of a long note | [REC] lit, then [PLAY] (`rEc`): hold one keyboard pad for about three steps once, release, stop | 5 steps (4–8); sounded as one note |
 | 2-13 | **E5** Riser mode values | Menu rS.Md = `qUiv` | |
 | 2-14 | **E5** Riser mode values | Menu rS.Md = `qvPn` | |

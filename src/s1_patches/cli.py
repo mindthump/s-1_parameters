@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import survey
+from . import importtests, survey
 from .params import PARAMS, display, is_default
 from .prm import EMPTY_MOTION, EMPTY_PB, SUBSTEP_PATTERNS, Pattern, note_name
 
@@ -92,6 +92,15 @@ def to_csv(args) -> None:
     print(f"{len(patterns)} patterns -> {args.output}")
 
 
+def import_tests(args) -> None:
+    for batch, files in importtests.build(Pattern.read(survey.DEFAULT_FILE)).items():
+        folder = args.outdir / batch
+        folder.mkdir(parents=True, exist_ok=True)
+        for name, text in files.items():
+            (folder / name).write_text(text)
+        print(f"batch {batch}: {len(files)} files -> {folder}")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="s1", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -116,6 +125,10 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--all", action="store_true", help="include values equal to the default")
     s.add_argument("--unknown", action="store_true", help="include parameters of unknown type")
     s.set_defaults(func=to_csv)
+
+    s = sub.add_parser("import-tests", help="write the import-test files (batches A and B) into a folder")
+    s.add_argument("outdir", type=Path)
+    s.set_defaults(func=import_tests)
 
     args = parser.parse_args(argv)
     return args.func(args) or 0

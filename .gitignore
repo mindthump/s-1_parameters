@@ -5,4 +5,4 @@ __pycache__
 /samples/
 /documentation/
 /pairs/*/before/
-/pairs/*/after/
+/pairs/*/after*/
