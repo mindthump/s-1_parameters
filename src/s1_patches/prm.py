@@ -65,16 +65,11 @@ def note_name(midi: int) -> str:
 
 
 def pack_name(name: str, fields: int = 11) -> list[int]:
-    """ASCII name -> 16-bit values, two characters each (high byte first), zero-padded.
-
-    For storing a name in PRM1..11; each value stays below 32768, so it fits a signed 16-bit field.
-    """
-    data = name.encode("ascii")
-    if len(data) > 2 * fields:
-        raise ValueError(f"name longer than {2 * fields} characters: {name!r}")
-    data = data.ljust(2 * fields, b"\0")
-    return [data[i] << 8 | data[i + 1] for i in range(0, len(data), 2)]
+    """ASCII name -> one character per field, zero-padded. For PRM1..11, which keep only 0-255 (import session 3)."""
+    if len(name) > fields:
+        raise ValueError(f"name longer than {fields} characters: {name!r}")
+    return list(name.encode("ascii").ljust(fields, b"\0"))
 
 
 def unpack_name(values: list[int]) -> str:
-    return b"".join(v.to_bytes(2, "big") for v in values).rstrip(b"\0").decode("ascii")
+    return bytes(values).rstrip(b"\0").decode("ascii")

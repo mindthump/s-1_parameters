@@ -131,13 +131,14 @@ Export-only experiments are cheap. Initialize the slots, make one change per slo
 export once, and diff each file against Default. Up to 63 questions per export.
 
 Session 1 (2026-12-07) settled E2–E4, E6, E7 and E9 and most of E1 and E5. Session 2 (2026-12-08)
-settled E10, E11 and the slide half of E1. Results are in §2–§4. Still open:
+settled E10, E11 and the slide half of E1. Results are in §2–§4. Import session 3 (2026-12-08, files in
+`pairs/session3/`) answered I1–I4; results below. Still open:
 
 | # | Question | Slot setup on the device |
 |---|---|---|
 | E1 | What is `LENGn=0` on a sounding voice? | Not any tie method. Perhaps an import from another tool, or real-time recording with a very short press: try one in a later session |
 | E5 | `OSC_CHOP_TYPE`, `OSC_CHOP_COMB_TYPE`, `RISER_SW/CTRL/BEAT`, `DM_ASSIGN_TAP/FF`, `DELAY_SW` | Not in their menus. Perhaps unused by the S-1. An import test (set them in a file, load, listen) is the remaining route |
-| E8 | `PRM1..11` | Not the global menu items. Unknown; same import-test route |
+| E8 | `PRM1..11` | Not the global menu items. They hold any 0–255 value (import session 3), so they can carry a name; what the device itself uses them for is still unknown |
 
 Import experiments need a full round trip, so batch them all into one session:
 
@@ -148,3 +149,24 @@ Import experiments need a full round trip, so batch them all into one session:
 | I3 | Are extra lines tolerated? (Needed for storing names.) | `NAME\t= …` added; a `#` comment line added |
 | I4 | Out-of-range values | `LEVEL=200`, `PROB=50` |
 | I5 | Round trip | An unmodified export re-imported, then exported again; diff the files |
+
+Import session 3 results (`pairs/session3/results/`; control = Default with a distinct TEMPO per slot):
+
+- **[confirmed] I1 line order:** a file with the 113 header lines reversed loads (2-11) and exports equal to
+  Default plus its tempo, so header lines are matched by name.
+- **[confirmed] I2 missing lines:** with `TEMPO_SYNC` and `DELAY_TIME` removed (2-04, slot previously 0 / 255)
+  the slot loads and the export shows the defaults (1 / 174): missing lines are defaulted, not kept.
+- **[confirmed] I3 extra lines:** `NAME\t= …` (text or number, in the header or at the end of the file) loads
+  and is dropped on export (2-06, 2-08, 2-10). A `#` comment as the first line (2-09) did not load: the
+  slot stayed as it was (the device showed 100, not the file's 109; the export is identical to Default). So names can't ride in the file.
+- **[confirmed] I4 out-of-range / wide values:** `PRM1..11` keep only the low 8 bits (value AND 255, so 256 → 0,
+  −1 → 255, 100000 → 160, 65535 → 255); stored as unsigned 0–255. `LEVEL` and `VELOn` are signed bytes:
+  200 is stored and displayed as −56 (vOL −56 is silent; velocity shows `v. 0` but the step still sounds,
+  at some level not yet measured). Everything else in the 2-05 file (note 60, gate 80, probability 5) was kept.
+- **[confirmed]** vOL displays the stored `LEVEL` directly (default 70). Whether loudness is linear in it
+  is unsettled (21 sounded much softer than 70, 20 only slightly): a USB-audio level test would settle it.
+- **[confirmed] Name storage:** packing two characters per field failed (only the low byte survives); one
+  character per field in `PRM1..11` (max 11 characters) fits the 0–255 range and `pack_name` now does that.
+  Untested on the device: a round trip of such a file, and whether the device ever uses the fields itself.
+- **[likely] I5:** every slot of the export re-imported as written, apart from the changes above, so an export
+  looks safe to re-import; not tested as an explicit export → import → export diff.

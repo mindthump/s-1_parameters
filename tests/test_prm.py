@@ -78,11 +78,11 @@ def test_session1_show_decodes_substeps_and_prob(capsys):
 
 
 def test_pack_name_round_trip():
-    values = pack_name("ULTIMATE BASS 03")
-    assert len(values) == 11 and max(values) < 32768
-    assert unpack_name(values) == "ULTIMATE BASS 03"
+    values = pack_name("BASS 03")
+    assert len(values) == 11 and max(values) < 256
+    assert unpack_name(values) == "BASS 03"
     with pytest.raises(ValueError):
-        pack_name("x" * 23)
+        pack_name("x" * 12)
 
 
 @needs_samples
@@ -92,7 +92,7 @@ def test_import_tests_files(tmp_path):
     assert (len(a), len(b)) == (5, 6)
     assert (tmp_path / "A" / "S1_PTN2-01.PRM").read_text() == DEFAULT_FILE.read_text()
     named = Pattern.read(tmp_path / "A" / "S1_PTN2-03.PRM")
-    assert unpack_name([named.header[f"PRM{i}"] for i in range(1, 12)]) == "ULTIMATE BASS 03"
+    assert named.header["PRM1"] == ord("U") << 8 | ord("L")
     assert named.header["TEMPO"] == 10300
     missing = (tmp_path / "B" / "S1_PTN2-04.PRM").read_text().splitlines()
     assert len(missing) == 687 and not any(ln.startswith("DELAY_TIME") for ln in missing)

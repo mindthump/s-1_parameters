@@ -6,10 +6,16 @@ Every file goes to a bank-2 slot. Except the control, each sets TEMPO to 100 + i
 
 import copy
 
-from .prm import Pattern, pack_name
+from .prm import Pattern
 
 NAME = "ULTIMATE BASS 03"
 HEADER_LINES = 113
+
+
+def two_per_field(name: str) -> list[int]:
+    """The packing session 3 tested (two characters per field); the device kept only each low byte."""
+    data = name.encode("ascii").ljust(22, b"\0")
+    return [data[i] << 8 | data[i + 1] for i in range(0, 22, 2)]
 
 
 def build(default: Pattern) -> dict[str, dict[str, str]]:
@@ -49,7 +55,7 @@ def build(default: Pattern) -> dict[str, dict[str, str]]:
         "A": {
             "S1_PTN2-01.PRM": default.to_text(),
             "S1_PTN2-02.PRM": variant(2, **prms([1, 127, 128, 255, 256, 32767, 32768, 65535, -1, -128, -32768])).to_text(),
-            "S1_PTN2-03.PRM": variant(3, **prms(pack_name(NAME))).to_text(),
+            "S1_PTN2-03.PRM": variant(3, **prms(two_per_field(NAME))).to_text(),
             "S1_PTN2-05.PRM": out_of_range.to_text(),
             "S1_PTN2-06.PRM": text(named),
         },
